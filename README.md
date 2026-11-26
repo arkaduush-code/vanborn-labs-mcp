@@ -20,6 +20,30 @@ Product pages:
 
 Contact: [vanbornlabs@gmail.com](mailto:vanbornlabs@gmail.com)
 
+## Also on RapidAPI
+
+Several of these tools are also listed as HTTP APIs on RapidAPI, with a free plan on those listings:
+
+- Merchant Feed Doctor: https://rapidapi.com/ArielaSmith/api/merchant-feed-doctor-api
+- Google Shopping Feed Monitor: https://rapidapi.com/ArielaSmith/api/google-shopping-feed-monitor-api-merchant-center-alerts
+- Shopify Competitor Store Watcher: https://rapidapi.com/ArielaSmith/api/shopify-competitor-store-watcher-api
+- ATS Career Jobs Scraper: https://rapidapi.com/ArielaSmith/api/ats-career-jobs
+- Company Hiring Signals: https://rapidapi.com/ArielaSmith/api/company-hiring-signals1
+- Email Verifier and Domain Validator: https://rapidapi.com/ArielaSmith/api/email-domain-validator3
+- Website Contacts Scraper: https://rapidapi.com/ArielaSmith/api/website-contacts-scraper-emails-phones-socials
+- Google News Scraper: https://rapidapi.com/ArielaSmith/api/google-news-rss
+- Website SEO Audit: https://rapidapi.com/ArielaSmith/api/website-seo-audit-api4
+- Google Trends Trending Now: https://rapidapi.com/ArielaSmith/api/google-trends-trending-now-api1
+- Apple App Store Scraper: https://rapidapi.com/ArielaSmith/api/app-store-scraper-api1
+- Google Ads Transparency: https://rapidapi.com/ArielaSmith/api/google-ads-transparency-api6
+- Campaign Top Clips and Winning Formats: https://rapidapi.com/ArielaSmith/api/campaign-top-clips-winning-formats
+- Clip Views and Earnings Tracker: https://rapidapi.com/ArielaSmith/api/clip-views-earnings-tracker
+- Content Rewards Campaigns Monitor: https://rapidapi.com/ArielaSmith/api/clipping-campaigns-monitor-content-rewards
+- GTA 6 News and Leaks Monitor: https://rapidapi.com/ArielaSmith/api/gta-6-news-leaks-monitor
+- GTA 6 Viral Clips Tracker: https://rapidapi.com/ArielaSmith/api/gta-6-viral-clips-trends-tracker
+- YouTube Viral Moments Finder: https://rapidapi.com/ArielaSmith/api/viral-moments-finder
+- YouTube Comments Scraper: https://rapidapi.com/ArielaSmith/api/youtube-comments-api3
+
 You bring **your own [Apify](https://apify.com) API token**. Each tool starts a Van Born Labs **pay-per-event** actor on your account, so you are billed for the run and we earn the developer share. The server never uses a shared token.
 
 ## Tools
