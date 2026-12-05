@@ -1,6 +1,6 @@
 {
   "name": "vanborn-labs-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MCP server for Van Born Labs data tools: YouTube scrapers, Google News, email & domain validation, ATS job listings and more. AI assistants (Claude, Cursor, ChatGPT, Grok) can discover and call the tools. Runs Apify pay-per-event actors with YOUR APIFY_TOKEN.",
   "type": "module",
   "main": "dist/index.js",
@@ -22,10 +22,12 @@
     "start": "node dist/index.js",
     "start:http": "node dist/index.js --http --port 8080",
     "dev": "tsx src/index.ts",
-    "test": "npm run build && node dist/test-client.js",
+    "test": "tsx --test tests/*.test.ts",
     "inspector": "npx -y @modelcontextprotocol/inspector node dist/index.js",
     "sync-schemas": "node scripts/sync-schemas.mjs",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "lint": "tsc --noEmit",
+    "test:live": "npm run build && node dist/test-client.js"
   },
   "engines": {
     "node": ">=18.18"
@@ -59,13 +61,13 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "express": "^5.2.1",
+    "express": "^5.3.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@types/express": "^5.0.3",
-    "@types/node": "^24.7.2",
-    "tsx": "^4.20.6",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   },
   "repository": {

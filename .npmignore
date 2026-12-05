@@ -5,3 +5,8 @@ dist/test-client.js
 dist/test-client.d.ts
 dist/test-client.js.map
 *.tgz
+
+tests/
+.github/
+SECURITY.md
+CHANGELOG.md

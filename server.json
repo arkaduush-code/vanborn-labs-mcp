@@ -9,12 +9,12 @@
     "source": "github",
     "id": "1460735732"
   },
-  "version": "0.2.0",
+  "version": "0.2.1",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/arkaduush-code/vanborn-labs-mcp/releases/download/v0.2.0/vanborn-labs-mcp-0.2.0.mcpb",
-      "fileSha256": "4113847ebe5f6c926b94b589871c347e4421ce49097f2ac023443de990b20bd1",
+      "identifier": "https://github.com/arkaduush-code/vanborn-labs-mcp/releases/download/v0.2.1/vanborn-labs-mcp-0.2.1.mcpb",
+      "fileSha256": "56771859d20b6cf16133c41836121292710d72f4310f4513dfb40fb33a92cbae",
       "transport": {
         "type": "stdio"
       },

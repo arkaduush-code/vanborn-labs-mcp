@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
-import { createServer } from "./server.js";
+import { createServer, SERVER_VERSION } from "./server.js";
 
 function printHelp(): void {
   process.stderr.write(`Van Born Labs MCP server
@@ -68,7 +68,7 @@ async function startHttp(host: string, port: number): Promise<void> {
   });
 
   app.get("/health", (_req, res) => {
-    res.json({ ok: true, name: "vanborn-labs-mcp" });
+    res.json({ ok: true, name: "vanborn-labs-mcp", version: SERVER_VERSION });
   });
 
   await new Promise<void>((resolve, reject) => {

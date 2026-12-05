@@ -5,7 +5,7 @@ import { ApifyRequestError, getApifyToken, runSyncGetDatasetItems } from "./apif
 import { actorInputZod } from "./schema.js";
 
 export const SERVER_NAME = "vanborn-labs";
-export const SERVER_VERSION = "0.2.0";
+export const SERVER_VERSION = "0.2.1";
 
 const MAX_RESPONSE_CHARS = 120_000;
 
@@ -109,6 +109,7 @@ export function createServer(catalog: Catalog = loadCatalog()): McpServer {
         `Website: ${catalog.websiteUrl}`,
         `Enabled tools: ${tools.map((t) => t.toolName).join(", ") || "(none)"}`,
       ].join(" "),
+      maxToolInputElements: 10_000,
     },
   );
 

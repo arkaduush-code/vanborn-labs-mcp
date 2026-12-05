@@ -20,6 +20,8 @@ Product pages:
 
 Contact: [vanbornlabs@gmail.com](mailto:vanbornlabs@gmail.com)
 
+You bring **your own [Apify](https://apify.com) API token**. Each tool starts a Van Born Labs **pay-per-event** actor on your account, so you are billed for the run and we earn the developer share. The server never uses a shared token and never ships with one. Set `APIFY_TOKEN` in the MCP client config as shown below.
+
 ## Also on RapidAPI
 
 Several of these tools are also listed as HTTP APIs on RapidAPI, with a free plan on those listings:
@@ -44,24 +46,27 @@ Several of these tools are also listed as HTTP APIs on RapidAPI, with a free pla
 - YouTube Viral Moments Finder: https://rapidapi.com/ArielaSmith/api/viral-moments-finder
 - YouTube Comments Scraper: https://rapidapi.com/ArielaSmith/api/youtube-comments-api3
 
-You bring **your own [Apify](https://apify.com) API token**. Each tool starts a Van Born Labs **pay-per-event** actor on your account, so you are billed for the run and we earn the developer share. The server never uses a shared token.
-
 ## Tools
 
 Enabled today (public on the Apify Store):
 
 | Tool | What it does | Price (pay-per-event) |
 | --- | --- | --- |
+| `merchant_feed_doctor` | Validate and auto-fix Google Merchant Center and Google Shopping product feeds | $0.01 per product checked + $0.25 start fee |
 | `youtube_video_details` | YouTube video details, views, likes, tags, chapters and outlier score | $0.80 / 1,000 videos |
 | `youtube_comments` | YouTube comments and replies from videos, Shorts, channels or search | $1.00 / 1,000 comments |
 | `ats_career_jobs` | Jobs from Greenhouse, Lever, Ashby, Workable and other public ATS boards | $2.00 / 1,000 jobs |
 | `google_news_rss` | Google News headlines by keyword, topic, site or country | $1.00 / 1,000 articles |
 | `email_domain_validator` | Email and domain validation: syntax, typos, MX, SPF, DMARC, disposable | $0.50 / 1,000 results |
+| `gta6_news_leaks` | GTA 6 news and leaks monitor | $3.00 / 1,000 articles |
+| `gta6_viral_clips` | GTA 6 viral clips and trends tracker | $5.00 / 1,000 videos |
+| `content_rewards_campaigns` | Content Rewards campaigns monitor | $1.20 / 1,000 campaigns |
+| `clip_views_earnings` | Clip views and earnings tracker | $1.50 / 1,000 successful posts |
 | `vanborn_labs_catalog` | Lists every configured tool (including ones not yet enabled). Free, no run. | Free |
 
-Now enabled as well: Merchant Feed Doctor, GTA 6 news and viral-clip trackers, Content Rewards campaigns monitor and Clip Views & Earnings Tracker. Other public Store actors are listed in `actors.json` with `"enabled": false` until they are turned on here: Company Hiring Signals, Competitor Ads Radar, Google Ads Transparency, Website SEO Audit, YouTube Shorts outliers, Google Trends, the Apple App Store scraper, Campaign Top Clips, YouTube Viral Moments and Transcripts.
+Other public Store actors are listed in `actors.json` with `"enabled": false` until they are turned on here: Company Hiring Signals, Competitor Ads Radar, Google Ads Transparency, Website SEO Audit, YouTube Shorts outliers, Google Trends, the Apple App Store scraper, Campaign Top Clips, YouTube Viral Moments and Transcripts.
 
-Each tool uses the actor’s official input schema. If you omit the limit field (`maxItems`, `maxResults`, `maxJobs`, …), the server applies a **small default** so a casual prompt does not start a large, expensive run.
+Each tool uses the actor's official input schema. If you omit the limit field (`maxItems`, `maxResults`, `maxJobs`, ...), the server applies a **small default** so a casual prompt does not start a large, expensive run.
 
 ## Install
 
@@ -72,6 +77,8 @@ Requirements: Node.js 18.18 or later, and an Apify API token from [console.apify
 ```bash
 npx -y vanborn-labs-mcp
 ```
+
+The npm package is not published yet. Until it is, install from source or use the MCPB bundle attached to the [GitHub release](https://github.com/arkaduush-code/vanborn-labs-mcp/releases).
 
 ### Claude Desktop
 
@@ -94,7 +101,7 @@ Add this to `claude_desktop_config.json`:
 }
 ```
 
-Restart Claude Desktop after saving.
+Restart Claude Desktop after saving. Replace `your_apify_token` with your personal Apify token. Do not commit that file if it contains a real token.
 
 ### Cursor
 
@@ -136,6 +143,7 @@ git clone https://github.com/arkaduush-code/vanborn-labs-mcp.git
 cd vanborn-labs-mcp
 npm install
 npm run build
+export APIFY_TOKEN=your_apify_token
 node dist/index.js
 ```
 
@@ -143,7 +151,7 @@ node dist/index.js
 
 | Variable | Purpose |
 | --- | --- |
-| `APIFY_TOKEN` | **Required to call tools.** Your personal Apify API token. Never committed. |
+| `APIFY_TOKEN` | **Required to call tools.** Your personal Apify API token. Bring your own; never committed; billed to your Apify account. |
 | `VANBORN_LABS_MCP_CONFIG` | Optional path to a custom `actors.json`. |
 | `VANBORN_LABS_MCP_ROOT` | Optional package root if `actors.json` and `schemas/` live elsewhere. |
 
@@ -154,20 +162,30 @@ The tool list is driven by [`actors.json`](./actors.json). To add an actor after
 3. Set `"enabled": true`.
 4. Rebuild.
 
-Input schemas in `schemas/` were taken from each actor’s input schema via the Apify API.
+Input schemas in `schemas/` were taken from each actor's input schema via the Apify API.
 
 ## Development
 
 ```bash
 npm install
+npm run lint
 npm run build
-npm test          # list tools + two cheap live runs (needs APIFY_TOKEN; keep under $0.05)
+npm test          # unit and CLI tests; no Apify token required
+npm run test:live # list tools plus two cheap live runs (needs APIFY_TOKEN; keep under $0.05)
 npx -y @modelcontextprotocol/inspector node dist/index.js
 ```
 
 ## Publishing
 
-The source repository is public on GitHub. The npm package is not published yet.
+The source repository is public on GitHub. The npm package is not published yet. MCPB bundles are attached to GitHub releases.
+
+## Security
+
+See [SECURITY.md](./SECURITY.md) for how to report a vulnerability. Do not open a public issue for a security report.
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
